@@ -1,8 +1,8 @@
 -module(server).
 -export([start/1]).
 
+%% start the rate limiter (per-IP)
 start(Port) ->
-    %% start the rate limiter (per-IP)
     {ok, _Pid} = rate_limiter:start_link(#{rate => 1.0, burst => 5.0}),
     {ok, ListenSocket} =
         gen_tcp:listen(Port, [binary, {packet, 0}, {active, false}, {reuseaddr, true}]),
