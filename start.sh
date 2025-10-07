@@ -5,14 +5,9 @@ mkdir -p ebin
 
 echo "Compiling Erlang files"
 
-# Compile with explicit file paths
-erlc -o ebin src/handlers/api_handler.erl
-erlc -o ebin src/handlers/home_handler.erl
-erlc -o ebin src/handlers/ip_handler.erl
-erlc -o ebin src/response.erl
-erlc -o ebin src/router.erl
-erlc -o ebin src/server.erl
-erlc -o ebin src/ertml.erl
+# Compile all Erlang files in src and src/handlers directories
+erlc -o ebin src/*.erl src/handlers/*.erl
+
 
 # Check if compilation was successful
 if [ ! -f "ebin/ertml.beam" ]; then
