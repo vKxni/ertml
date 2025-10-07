@@ -59,7 +59,7 @@ parse_request(RawHeaders, Socket) ->
     IP = socket_peer_ip(Socket),
     #{method => Method, path => Path, ip => IP, headers => Headers}.
 
-%% ✅ Fixed to avoid unreachable clause warning
+%% To avoid unreachable clause warning
 split_first_word(Str) ->
     case string:tokens(Str, " ") of
         [] -> {"", ""};
