@@ -3,7 +3,7 @@
 
 %% start the rate limiter (per-IP)
 start(Port) ->
-    {ok, _Pid} = rate_limiter:start_link(#{rate => 1.0, burst => 5.0}),
+    {ok, _Pid} = rate_limiter:start_link(#{rate => 1.0, burst => 4.0}),
     {ok, ListenSocket} =
         gen_tcp:listen(Port, [binary, {packet, 0}, {active, false}, {reuseaddr, true}]),
     spawn(fun() -> accept_loop(ListenSocket) end).
